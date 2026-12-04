@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astral Xero</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Full-Screen Background Video -->
+    <div class="video-background-container">
+        <video id="backgroundVideo" autoplay muted playsinline></video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- AUTH SCREEN (Login / Create Account / Forgot Password) -->
+    <section id="authScreen" class="auth-screen active">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo-wrap">
+                    <img
+                        src="https://i.ibb.co/hxptWytq/b4f328dd-e4c5-4d0e-bc42-688485a7cdf6.jpg"
+                        alt="Astral Xero Logo"
+                        class="auth-logo"
+                    >
+                </div>
+                <h1>Astral Xero</h1>
+                <p id="authSubtitle">Log in to your account to enter the Home Page</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button type="button" id="loginTabBtn" class="auth-tab active">Log In</button>
+                <button type="button" id="registerTabBtn" class="auth-tab">Create Account</button>
+            </div>
+
+            <!-- Existing Account Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginUsername"><i class="fas fa-user"></i> Username, Gamer Tag, or Gmail</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username or @gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <div class="forgot-password-row">
+                    <button type="button" id="forgotPasswordBtn" class="text-link-btn">Forgot Password?</button>
+                </div>
+                <p id="loginError" class="error-msg"></p>
+                <p id="loginSuccess" class="success-msg"></p>
+                <button type="submit" class="primary-btn">
+                    <i class="fas fa-right-to-bracket"></i> Log In
+                </button>
+            </form>
+
+            <!-- New Account Registration Form (with Linked Gmail) -->
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="regUsername"><i class="fas fa-user-astronaut"></i> Gamer Tag / Username</label>
+                    <input type="text" id="regUsername" maxlength="18" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail"><i class="fas fa-envelope"></i> Link Gmail Account</label>
+                    <input type="email" id="regEmail" placeholder="yourname@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regFullName"><i class="fas fa-id-card"></i> Display Name</label>
+                    <input type="text" id="regFullName" maxlength="28" placeholder="Your display name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regGameRole"><i class="fas fa-crosshairs"></i> Main Game / Role</label>
+                    <input type="text" id="regGameRole" maxlength="28" placeholder="e.g. MLBB • Mage">
+                </div>
+                <div class="form-group">
+                    <label for="regIdNumber"><i class="fas fa-hashtag"></i> Player / Game ID Number</label>
+                    <input type="text" id="regIdNumber" maxlength="24" placeholder="e.g. 123456789 (1234)">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword"><i class="fas fa-key"></i> Password</label>
+                    <input type="password" id="regPassword" minlength="4" placeholder="Create a password (min 4 chars)" required>
+                </div>
+                <p id="registerError" class="error-msg"></p>
+                <button type="submit" class="primary-btn">
+                    <i class="fas fa-user-plus"></i> Create Account &amp; Enter
+                </button>
+            </form>
+
+            <!-- Forgot Password Form (Verifies Linked Gmail + 6-Digit EmailJS Code) -->
+            <form id="forgotPasswordForm" class="auth-form">
+                <div class="form-group">
+                    <label for="forgotUsername"><i class="fas fa-user"></i> Username or Gamer Tag</label>
+                    <input type="text" id="forgotUsername" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="forgotEmail"><i class="fas fa-envelope"></i> Linked Gmail Account</label>
+                    <input type="email" id="forgotEmail" placeholder="Enter your linked @gmail.com" required>
+                </div>
+                <button type="button" id="sendResetCodeBtn" class="secondary-btn">
+                    <i class="fas fa-paper-plane"></i> Send Verification Code
+                </button>
+
+                <div id="resetCodeSection" class="reset-code-section" style="display: none;">
+                    <div class="form-group">
+                        <label for="forgotVerifyCode"><i class="fas fa-shield-halved"></i> 6-Digit Verification Code</label>
+                        <input type="text" id="forgotVerifyCode" maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit code">
+                    </div>
+                    <div class="form-group">
+                        <label for="forgotNewPassword"><i class="fas fa-key"></i> New Password</label>
+                        <input type="password" id="forgotNewPassword" minlength="4" placeholder="Enter new password (min 4 chars)">
+                    </div>
+                </div>
+
+                <p id="forgotError" class="error-msg"></p>
+                <p id="forgotInfo" class="success-msg"></p>
+                <button type="submit" id="confirmResetPasswordBtn" class="primary-btn" style="display: none;">
+                    <i class="fas fa-unlock-keyhole"></i> Verify Code &amp; Reset Password
+                </button>
+                <button type="button" id="backToLoginBtn" class="secondary-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Log In
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HOME PAGE (Upper Left: Profile | Lower Left: Chat Bubble | Center: Lyrics | Right: Music Slide) -->
+    <div id="homePage" class="home-page">
+        <!-- LEFT COLUMN: Upper = Profile | Lower = Floating Chat Bubble -->
+        <div class="left-column">
+            <!-- Upper Left: Profile Box -->
+            <aside class="profile-card">
+                <div class="profile-top-row">
+                    <button type="button" id="profileIconBtn" class="profile-icon-btn" title="Customize Profile & Password">
+                        <span id="profileAvatar" class="profile-avatar">I</span>
+                        <span class="edit-badge"><i class="fas fa-pen"></i></span>
+                    </button>
+
+                    <div class="profile-summary">
+                        <h2 id="profileDisplayName">Inox</h2>
+                        <p id="profileGamerTag">@Inox</p>
+                        <div class="profile-badges">
+                            <span id="profileGameRole" class="role-tag">MLBB • MAGE</span>
+                            <span id="profileIdNumber" class="role-tag">ID: Not set</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="logoutBtn" class="icon-action-btn" title="Log Out">
+                        <i class="fas fa-right-from-bracket"></i>
+                    </button>
+                </div>
+
+                <p id="profileBio" class="profile-bio">Ready to queue up and vibe to music while waiting.</p>
+
+                <button type="button" id="openProfileModalBtn" class="secondary-btn">
+                    <i class="fas fa-user-gear"></i> Customize Profile &amp; Password
+                </button>
+            </aside>
+
+            <!-- Lower Left: Chat Bubble Button & Collapsible Global Team-Up Chat Box -->
+            <div class="lower-left-chat">
+                <div id="chatDrawer" class="chat-drawer">
+                    <div class="chat-drawer-header">
+                        <div>
+                            <h3><i class="fas fa-users"></i> Global Chat</h3>
+                            <span id="chatSyncStatus" class="chat-sub">Find teammates while waiting</span>
+                        </div>
+                        <button type="button" id="closeChatBtn" class="close-drawer-btn" title="Minimize Chat">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+
+                    <div id="chatMessagesContainer" class="chat-messages"></div>
+
+                    <div class="quick-team-tags">
+                        <button type="button" class="team-tag-btn" data-msg="LFG Team 🎮">🎮 LFG</button>
+                        <button type="button" class="team-tag-btn" data-msg=" +1RG">🔥 +1</button>
+                        <button type="button" id="dropIdBtn" class="team-tag-btn">🆔 Drop ID</button>
+                    </div>
+
+                    <form id="chatForm" class="chat-form">
+                        <input type="file" id="chatMediaInput" accept="image/*,video/*" style="display: none;">
+                        <button type="button" id="attachMediaBtn" class="team-tag-btn" title="Send picture or video">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <input type="text" id="chatInput" placeholder="Message players to team up..." autocomplete="off">
+                        <button type="submit" class="send-msg-btn" title="Send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <button type="button" id="chatBubbleBtn" class="chat-bubble-btn" title="Open Global Team-Up Chat">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Global Chat</span>
+                    <span id="unreadBadge" class="unread-badge" style="display: none;">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CENTER: Floating Synced Lyrics Overlay (Appears when music is playing) -->
+        <div id="centerLyricsOverlay" class="center-lyrics-overlay">
+            <div class="center-lyrics-card">
+                <span id="centerLyricsSongLabel" class="center-lyrics-song">Now Playing</span>
+                <p id="centerPrevLine" class="center-lyric-sub"></p>
+                <p id="centerActiveLine" class="center-lyric-main">♪ ♪ ♪</p>
+                <p id="centerNextLine" class="center-lyric-sub"></p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Music Slide / Selector Panel -->
+        <aside id="musicSlidePanel" class="music-slide-panel">
+            <div class="music-panel-header">
+                <div class="music-title-group">
+                    <i class="fas fa-music"></i>
+                    <h2>Music Slide</h2>
+                </div>
+                <button type="button" id="toggleMusicSlideBtn" class="slide-toggle-btn" title="Slide Music Panel">
+                    <i class="fas fa-angles-right"></i>
+                </button>
+            </div>
+
+            <div class="music-slide-content">
+                <!-- Top Pill Search Bar -->
+                <div class="song-search-pill">
+                    <input type="text" id="songSearchInput" placeholder="Search..." autocomplete="off">
+                    <button type="button" id="songSearchBtn" class="song-search-icon-btn" aria-label="Search songs">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <!-- Now Playing Box -->
+                <div class="now-playing-box">
+                    <img id="nowPlayingArt" src="https://i.scdn.co/image/ab67616d0000b273b42607713c1dd129afa9f350" alt="Cover Art" class="now-playing-art">
+                    <div class="now-playing-info">
+                        <h3 id="nowPlayingTitle">Fallen</h3>
+                        <p id="nowPlayingArtist">Lola Amour</p>
+                    </div>
+                </div>
+
+                <!-- Progress & Playback Controls -->
+                <div class="player-progress-wrap">
+                    <div id="progressBarContainer" class="progress-bar-bg">
+                        <div id="progressBarFill" class="progress-bar-fill"></div>
+                    </div>
+                    <div class="time-row">
+                        <span id="currentTimeLabel">0:00</span>
+                        <span id="durationLabel">0:00</span>
+                    </div>
+                </div>
+
+                <div class="player-buttons">
+                    <button type="button" id="prevSongBtn" class="player-btn" title="Previous"><i class="fas fa-backward-step"></i></button>
+                    <button type="button" id="playPauseSongBtn" class="player-btn main-play" title="Play/Pause"><i class="fas fa-play"></i></button>
+                    <button type="button" id="nextSongBtn" class="player-btn" title="Next"><i class="fas fa-forward-step"></i></button>
+                </div>
+
+                <div class="volume-row">
+                    <i class="fas fa-volume-down"></i>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.75">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+
+                <!-- Song Selection List -->
+                <div class="song-picker-section">
+                    <h3>SONGS WHILE WAITING</h3>
+                    <ul id="songPickerList" class="song-picker-list"></ul>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- PROFILE CUSTOMIZATION & PASSWORD MODAL -->
+    <div id="profileModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-pen"></i> Customize Profile</h3>
+                <button type="button" id="closeProfileModalBtn" class="close-modal-btn"><i class="fas fa-xmark"></i></button>
+            </div>
+
+            <form id="profileForm" class="modal-form">
+                <div class="form-group">
+                    <label for="editDisplayName">Display Name</label>
+                    <input type="text" id="editDisplayName" maxlength="28" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editEmail">Linked Gmail Account</label>
+                    <input type="email" id="editEmail" placeholder="yourname@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editGameRole">Main Game / Role</label>
+                    <input type="text" id="editGameRole" maxlength="28" placeholder="e.g. MLBB • Mage">
+                </div>
+
+                <div class="form-group">
+                    <label for="editIdNumber">Player / Game ID Number</label>
+                    <input type="text" id="editIdNumber" maxlength="24" placeholder="e.g. 123456789 (1234)">
+                </div>
+
+                <div class="form-group">
+                    <label for="editBio">Bio / Squad Status</label>
+                    <textarea id="editBio" rows="2" maxlength="100" placeholder="Write a short status..."></textarea>
+                </div>
+
+                <hr class="modal-divider">
+
+                <div class="form-group">
+                    <label for="currentPasswordInput">Current Password (required to change password)</label>
+                    <input type="password" id="currentPasswordInput" placeholder="Enter current password">
+                </div>
+
+                <div class="form-group">
+                    <label for="newPasswordInput">New Password</label>
+                    <input type="password" id="newPasswordInput" minlength="4" placeholder="Enter new password (optional)">
+                </div>
+
+                <p id="profileModalMsg" class="modal-msg"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelProfileBtn" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" preload="metadata"></audio>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
